@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinePedia - Inicio</title>
+
+    <div class="container">
+        <h1>CinePedia</h1>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <div class="tabs">
+            <button class="tab-button active" onclick="showForm('login')">Iniciar Sesión</button>
+            <button class="tab-button" onclick="showForm('registro')">Registrarse</button>
+        </div>
+        
+        <div id="login-form" class="form-container active">
+            <form action="/usuarios/procesar_login" method="POST">
+                <div class="form-group">
+                    <label for="login-email">Correo electrónico:</label>
+                    <input type="email" id="login-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Contraseña:</label>
+                    <input type="password" id="login-password" name="password" required>
+                </div>
+                <button type="submit">Iniciar Sesión</button>
+            </form>
+        </div>
+
+        <div id="registro-form" class="form-container">
+            <form action="/usuarios/procesar_registro" method="POST">
+                <div class="form-group">
+                    <label for="registro-nombre">Nombre completo:</label>
+                    <input type="text" id="registro-nombre" name="nombre" required minlength="3">
+                </div>
+                <div class="form-group">
+                    <label for="registro-apellido">Apellido:</label>
+                    <input type="text" id="registro-apellido" name="apellido" required minlength="3">
+                </div>
+                <div class="form-group">
+                    <label for="registro-email">Correo electrónico:</label>
+                    <input type="email" id="registro-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="registro-password">Contraseña:</label>
+                    <input type="password" id="registro-password" name="password" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="registro-password-confirm">Confirmar contraseña:</label>
+                    <input type="password" id="registro-password-confirm" name="password_confirm" required minlength="6">
+                </div>
+                <button type="submit">Registrarse</button>
+            </form>
+        </div>
+        <hr>
+        <p>
+            <a href="/peliculas/cine">Ir al catálogo de películas</a> |
+            <a href="/peliculas/cine/nueva">Crear nueva película</a>
+        </p>
+    </div>
+</body>
+</html>

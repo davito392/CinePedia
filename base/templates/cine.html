@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinePedia - Catalogo</title>
+    <div class="container">
+        <div class="header">
+            <h1>CinePedia - Catálogo de Películas</h1>
+            <div class="header-actions">
+                <a href="/peliculas/cine/nueva" class="btn btn-primary">+ Nueva Película</a>
+                <a href="/salir" class="btn btn-secondary">Cerrar Sesión</a>
+            </div>
+        </div>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <div class="movies-grid">
+            {% if peliculas and peliculas|length > 0 %}
+                {% for p in peliculas %}
+                    <div class="movie-card">
+                        <h3>{{ p.titulo }}</h3>
+                        <div class="movie-info">
+                            <strong>Director:</strong> {{ p.director or 'N/D' }} | <strong>Estreno:</strong> {{ p.fecha_estreno or 'N/D' }}
+                        </div>
+                        <div class="movie-description">
+                            {{ p.sinopsis or 'Sin sinopsis' }}
+                        </div>
+                        <div class="movie-actions">
+                            <a href="{{ url_for('peliculas.ver_pelicula', id=p.id) }}" class="view-btn">Ver detalles</a>
+                            {% if session.usuario_id == p.usuario_id %}
+                                <a href="{{ url_for('peliculas.editar_pelicula', id=p.id) }}" class="edit-btn">Editar</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="no-movies">No hay películas aún. Crea la primera desde el botón "+ Nueva Película".</div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+

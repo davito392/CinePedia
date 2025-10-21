@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinePedia - Películas</title>
+    <style>
+        body{font-family:Arial,Helvetica,sans-serif;background:#f9f9f9}
+        .container{max-width:1000px;margin:24px auto;background:#fff;padding:20px;border-radius:6px}
+        .header{display:flex;justify-content:space-between;align-items:center}
+        .header-actions a{margin-left:8px}
+        .movies-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:20px}
+        .movie-card{border:1px solid #eee;padding:12px;border-radius:6px;background:#fff}
+        .movie-actions a{margin-right:8px}
+        .flash{padding:8px;margin:8px 0;border-radius:4px}
+        .flash.error{background:#ffe6e6;border:1px solid #ffb3b3}
+        .flash.exito{background:#e6ffe6;border:1px solid #b3ffcc}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Películas</h1>
+            <div class="header-actions">
+                <a href="/peliculas/cine/nueva" class="btn">+ Nueva Película</a>
+                <a href="/salir" class="btn">Cerrar Sesión</a>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="movies-grid">
+            {% if peliculas and peliculas|length > 0 %}
+                {% for p in peliculas %}
+                    <div class="movie-card">
+                        <h3>{{ p.titulo }}</h3>
+                        <div class="movie-info">
+                            <strong>Director:</strong> {{ p.director or 'N/D' }}
+                            <span style="float:right"><strong>Estreno:</strong> {{ p.fecha_estreno or 'N/D' }}</span>
+                        </div>
+                        <p>{{ p.sinopsis or 'Sin sinopsis' }}</p>
+                        <div class="movie-actions">
+                            <a href="{{ url_for('peliculas.ver_pelicula', id=p.id) }}">Ver</a>
+                            {% if session.get('usuario_id') == p.usuario_id %}
+                                <a href="{{ url_for('peliculas.editar_pelicula', id=p.id) }}">Editar</a>
+                                <form action="{{ url_for('peliculas.eliminar_pelicula', id=p.id) }}" method="post" style="display:inline">
+                                    <button type="submit">Borrar</button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div>No hay películas aún. Crea la primera desde el botón "+ Nueva Película".</div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
